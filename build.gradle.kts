@@ -1,5 +1,6 @@
 plugins {
     id("net.fabricmc.fabric-loom") version "1.20-SNAPSHOT"
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
     id("maven-publish")
 }
 
@@ -82,5 +83,31 @@ publishing {
     }
 
     repositories {
+    }
+}
+
+val supportedMinecraftVersions = listOf("26.4", "26.4.1")
+
+publishMods {
+    file.set(tasks.jar.flatMap { it.archiveFile })
+    changelog.set(providers.gradleProperty("changelog"))
+    type.set(STABLE)
+    modLoaders.add("fabric")
+    dryRun.set(!providers.gradleProperty("modrinth_token").isPresent || !providers.gradleProperty("curseforge_token").isPresent)
+
+    modrinth {
+        projectId.set("RRrmlD18")
+        accessToken.set(providers.gradleProperty("modrinth_token"))
+        displayName.set("Golem Targets ${project.version.toString().substringBefore("+")}")
+        minecraftVersions.addAll(supportedMinecraftVersions)
+    }
+
+    curseforge {
+        projectId.set("1511133")
+        accessToken.set(providers.gradleProperty("curseforge_token"))
+        displayName.set(file.map { it.asFile.name })
+        minecraftVersions.addAll(supportedMinecraftVersions)
+        client.set(true)
+        server.set(true)
     }
 }
