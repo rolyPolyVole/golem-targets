@@ -41,7 +41,7 @@ public class GolemMenu extends HopperMenu {
         if (ItemStack.listMatches(before, container.getItems())) return;
 
         boolean removed = countItems(container.getItems()) < countItems(before);
-        container.playSound(removed ? SoundEvents.BUNDLE_REMOVE_ONE : SoundEvents.BUNDLE_INSERT);
+        container.playBundleSound(removed ? SoundEvents.BUNDLE_REMOVE_ONE : SoundEvents.BUNDLE_INSERT);
     }
 
     private static int countItems(List<ItemStack> stacks) {

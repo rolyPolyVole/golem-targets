@@ -61,7 +61,7 @@ public abstract class GolemMixin extends AbstractGolem {
                 for (int i = 0; i < container.getContainerSize(); i++) {
                     if (container.getItem(i).isEmpty()) {
                         container.setItem(i, stack.split(1));
-                        container.playSound(SoundEvents.BUNDLE_INSERT);
+                        container.playBundleSound(SoundEvents.BUNDLE_INSERT);
 
                         break;
                     }

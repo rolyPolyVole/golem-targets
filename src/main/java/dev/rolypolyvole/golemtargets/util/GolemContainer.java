@@ -1,7 +1,9 @@
 package dev.rolypolyvole.golemtargets.util;
 
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +29,21 @@ public class GolemContainer extends SimpleContainer {
         return stack.is(Items.PAPER);
     }
 
-    public void playSound(SoundEvent sound) {
+    @Override
+    public void startOpen(@NonNull ContainerUser user) {
+        playChestSound(SoundEvents.COPPER_CHEST_OPEN);
+    }
+
+    @Override
+    public void stopOpen(@NonNull ContainerUser user) {
+        playChestSound(SoundEvents.COPPER_CHEST_CLOSE);
+    }
+
+    public void playBundleSound(SoundEvent sound) {
         golem.playSound(sound, 0.8F, 0.8F + golem.getRandom().nextFloat() * 0.4F);
+    }
+
+    private void playChestSound(SoundEvent sound) {
+        golem.playSound(sound, 0.5F, 0.9F + golem.getRandom().nextFloat() * 0.1F);
     }
 }
