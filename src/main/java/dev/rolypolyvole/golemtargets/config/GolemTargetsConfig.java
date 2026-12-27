@@ -1,5 +1,6 @@
 package dev.rolypolyvole.golemtargets.config;
 
+import dev.rolypolyvole.golemtargets.GolemTargets;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -22,6 +23,7 @@ public class GolemTargetsConfig {
         }
 
         Properties props = new Properties();
+
         try (InputStream in = Files.newInputStream(CONFIG_PATH)) {
             props.load(in);
             range = Double.parseDouble(props.getProperty("range", "48.0"));
@@ -38,7 +40,7 @@ public class GolemTargetsConfig {
         try (OutputStream out = Files.newOutputStream(CONFIG_PATH)) {
             props.store(out, "Golem Targets Config");
         } catch (IOException e) {
-            e.printStackTrace();
+            GolemTargets.LOGGER.error(e.getMessage());
         }
     }
 }
