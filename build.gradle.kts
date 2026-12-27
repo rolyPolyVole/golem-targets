@@ -99,6 +99,7 @@ publishMods {
         projectId.set("RRrmlD18")
         accessToken.set(providers.gradleProperty("modrinth_token"))
         displayName.set("Golem Targets ${project.version.toString().substringBefore("+")}")
+        projectDescription.set(providers.fileContents(layout.projectDirectory.file("README.md")).asText)
         minecraftVersions.addAll(supportedMinecraftVersions)
     }
 
