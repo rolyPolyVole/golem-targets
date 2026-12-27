@@ -49,7 +49,7 @@ public abstract class GolemMixin extends AbstractGolem {
         if (stack.isEmpty()) {
             if (!this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.openMenu(new SimpleMenuProvider(
-                        (syncId, inv, p) -> new GolemMenu(syncId, inv, container),
+                        (syncId, inv, _) -> new GolemMenu(syncId, inv, container),
                         getName()
                 ));
             }
@@ -72,16 +72,16 @@ public abstract class GolemMixin extends AbstractGolem {
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void golemTargets$saveTags(ValueOutput valueOutput, CallbackInfo ci) {
+    private void golemTargets$saveTags(ValueOutput output, CallbackInfo ci) {
         GolemTargetAccessor accessor = (GolemTargetAccessor) this;
         UUID owner = accessor.golemTargets$getOwnerUUID();
 
         if (owner != null) {
-            valueOutput.store("GolemTargetsOwner", UUIDUtil.CODEC, owner);
+            output.store("GolemTargetsOwner", UUIDUtil.CODEC, owner);
         }
 
         SimpleContainer container = accessor.golemTargets$getContainer();
-        ValueOutput.ValueOutputList list = valueOutput.childrenList("GolemTargets");
+        ValueOutput.ValueOutputList list = output.childrenList("GolemTargets");
 
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
@@ -96,16 +96,16 @@ public abstract class GolemMixin extends AbstractGolem {
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("HEAD"))
-    private void golemTargets$loadOwner(ValueInput valueInput, CallbackInfo ci) {
+    private void golemTargets$loadOwner(ValueInput input, CallbackInfo ci) {
         GolemTargetAccessor accessor = (GolemTargetAccessor) this;
-        valueInput.read("GolemTargetsOwner", UUIDUtil.CODEC).ifPresent(accessor::golemTargets$setOwnerUUID);
+        input.read("GolemTargetsOwner", UUIDUtil.CODEC).ifPresent(accessor::golemTargets$setOwnerUUID);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void golemTargets$loadTags(ValueInput valueInput, CallbackInfo ci) {
+    private void golemTargets$loadTags(ValueInput input, CallbackInfo ci) {
         SimpleContainer container = ((GolemTargetAccessor) this).golemTargets$getContainer();
 
-        for (ValueInput child : valueInput.childrenListOrEmpty("GolemTargets")) {
+        for (ValueInput child : input.childrenListOrEmpty("GolemTargets")) {
             int slot = child.getByteOr("Slot", (byte) 0) & 255;
 
             if (slot < container.getContainerSize()) {
