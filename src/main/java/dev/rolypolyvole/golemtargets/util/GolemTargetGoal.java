@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
+import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -36,15 +37,14 @@ public class GolemTargetGoal extends TargetGoal {
 
         if (targetNames.isEmpty()) return false;
 
-        double rangeSq = GolemTargetsConfig.range * GolemTargetsConfig.range;
-
         Player closest = null;
         double closestDist = Double.MAX_VALUE;
+
         for (Player player : golem.level().players()) {
             if (player.isSpectator() || player.isCreative()) continue;
             if (!targetNames.contains(player.getName().getString())) continue;
             double dist = player.distanceToSqr(golem);
-            if (dist > rangeSq) continue;
+            if (dist > rangeSquared()) continue;
             if (dist < closestDist) {
                 closestDist = dist;
                 closest = player;
@@ -60,8 +60,7 @@ public class GolemTargetGoal extends TargetGoal {
         if (this.targetMob == null || !this.targetMob.isAlive()) return false;
         if (this.targetMob instanceof Player player && (player.isSpectator() || player.isCreative())) return false;
 
-        double rangeSq = GolemTargetsConfig.range * GolemTargetsConfig.range;
-        if (this.targetMob.distanceToSqr(golem) > rangeSq) return false;
+        if (this.targetMob.distanceToSqr(golem) > rangeSquared()) return false;
 
         SimpleContainer container = ((GolemTargetAccessor) golem).golemTargets$getContainer();
         String targetName = this.targetMob.getName().getString();
@@ -90,5 +89,9 @@ public class GolemTargetGoal extends TargetGoal {
     public void stop() {
         this.targetMob = null;
         this.mob.setTarget(null);
+    }
+
+    private double rangeSquared() {
+        return golem instanceof SnowGolem ? GolemTargetsConfig.snowRangeSquared() : GolemTargetsConfig.ironRangeSquared();
     }
 }
