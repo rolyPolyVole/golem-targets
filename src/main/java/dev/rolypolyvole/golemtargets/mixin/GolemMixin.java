@@ -5,7 +5,6 @@ import dev.rolypolyvole.golemtargets.util.GolemMenu;
 import dev.rolypolyvole.golemtargets.util.GolemTargetAccessor;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -51,7 +50,7 @@ public abstract class GolemMixin extends AbstractGolem {
             if (!this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.openMenu(new SimpleMenuProvider(
                         (syncId, inv, p) -> new GolemMenu(syncId, inv, container),
-                        Component.literal("Golem Targets")
+                        getName()
                 ));
             }
 
