@@ -16,13 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CarvedPumpkinBlockMixin {
 
     @Inject(method = "spawnGolemInWorld", at = @At("TAIL"))
-    private static void golemTargets$onSpawnGolem(Level level, BlockPattern.BlockPatternMatch match, Entity entity, BlockPos blockPos, CallbackInfo ci) {
-        if (!(entity instanceof GolemTargetAccessor accessor)) return;
+    private static void golemTargets$onSpawnGolem(Level level, BlockPattern.BlockPatternMatch match, Entity golem, BlockPos spawnPos, CallbackInfo ci) {
+        if (!(golem instanceof GolemTargetAccessor accessor)) return;
 
         Player nearest = level.getNearestPlayer(
-            blockPos.getX() + 0.5,
-            blockPos.getY() + 0.05,
-            blockPos.getZ() + 0.5,
+            spawnPos.getX() + 0.5,
+            spawnPos.getY() + 0.05,
+            spawnPos.getZ() + 0.5,
             5.0, false
         );
 

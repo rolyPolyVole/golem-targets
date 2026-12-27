@@ -45,7 +45,7 @@ public abstract class AbstractGolemMixin extends PathfinderMob implements GolemT
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void golemTargets$init(EntityType<?> entityType, Level level, CallbackInfo ci) {
+    private void golemTargets$init(EntityType<?> type, Level level, CallbackInfo ci) {
         this.golemTargets$container = new GolemContainer(this, 5);
         this.targetSelector.addGoal(0, new GolemTargetGoal((AbstractGolem) (Object) this));
     }
