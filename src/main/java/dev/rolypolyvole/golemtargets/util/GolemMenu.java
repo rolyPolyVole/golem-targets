@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 public class GolemMenu extends HopperMenu {
 
@@ -38,10 +39,14 @@ public class GolemMenu extends HopperMenu {
 
         super.clicked(slotIndex, button, input, player);
 
-        if (ItemStack.listMatches(before, container.getItems())) return;
+        if (matches(before, container.getItems())) return;
 
         boolean removed = countItems(container.getItems()) < countItems(before);
         container.playBundleSound(removed ? SoundEvents.BUNDLE_REMOVE_ONE : SoundEvents.BUNDLE_INSERT);
+    }
+
+    private static boolean matches(List<ItemStack> first, List<ItemStack> second) {
+        return IntStream.range(0, first.size()).allMatch(i -> ItemStack.matches(first.get(i), second.get(i)));
     }
 
     private static int countItems(List<ItemStack> stacks) {
