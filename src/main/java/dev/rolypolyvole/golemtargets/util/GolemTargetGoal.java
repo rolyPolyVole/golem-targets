@@ -10,8 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import java.util.HashSet;
 import java.util.Set;
+import java.util.TreeSet;
 
 @SuppressWarnings("DataFlowIssue")
 public class GolemTargetGoal extends TargetGoal {
@@ -26,7 +26,7 @@ public class GolemTargetGoal extends TargetGoal {
     @Override
     public boolean canUse() {
         SimpleContainer container = ((GolemTargetAccessor) golem).golemTargets$getContainer();
-        Set<String> targetNames = new HashSet<>();
+        Set<String> targetNames = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
 
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
@@ -67,7 +67,7 @@ public class GolemTargetGoal extends TargetGoal {
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
             if (!stack.isEmpty() && stack.is(Items.PAPER) && stack.has(DataComponents.CUSTOM_NAME)) {
-                if (stack.get(DataComponents.CUSTOM_NAME).getString().equals(targetName)) {
+                if (stack.get(DataComponents.CUSTOM_NAME).getString().equalsIgnoreCase(targetName)) {
                     return true;
                 }
             }
