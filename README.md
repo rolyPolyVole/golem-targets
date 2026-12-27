@@ -1,8 +1,8 @@
 # Golem Targets
 
-Protect your base from nosy players by assigning bounties to your golems!
+Protect your base from nosy players by assigning targets to your golems!
 
-**SHIFT + RIGHT CLICK** an iron golem or a snow golem with an empty hand, and put in a piece of paper renamed to the name of the target. It will now target that player until you take the paper back out.
+**SHIFT + RIGHT-CLICK** an iron or a snow golem with an empty hand, and put in a piece of paper with the name of the target. It will now target that player until you take the paper back out.
 
 Golem Targets is fully functional as a **server-side mod**, but works in singleplayer too.
 
@@ -14,11 +14,10 @@ Golem Targets is fully functional as a **server-side mod**, but works in singlep
 ---
 
 ## Features
-- Shift + right click any combat golem to open a 5-slot GUI, which only accepts paper
-- Shift + right click with a renamed piece of paper to add it straight away
-- The golem becomes hostile towards player names written on the pieces of paper (upper and lower case don't matter)
-- Player-built golems only allow their owner to access the targets GUI
-- Configurable aggro distance (default 48 blocks for both snow and iron golems)
+- Golems can have up to 5 targets at once
+- Player-built golems only allow that player to access the menu
+- Some sound effects
+- Configurable aggro distance (default 48 blocks for both golems)
 
 ## Configuration
 `golem-targets.properties` appears in `config/` upon first running the mod.
@@ -30,9 +29,9 @@ range_iron=48.0
 range_snow=48.0
 ```
 
-Distance in blocks until iron golems and snow golems start targeting players that they've been assigned to target.
+Aggro distance for each golem
 
-If you're updating from an older version, your old `range` value is used for both.
+(If you're updating from an older version, your old `range` value is used for both)
 
 ## Notes
 Contributions are welcome.
