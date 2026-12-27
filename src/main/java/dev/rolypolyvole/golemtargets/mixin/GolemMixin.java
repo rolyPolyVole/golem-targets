@@ -1,5 +1,7 @@
 package dev.rolypolyvole.golemtargets.mixin;
 
+import dev.rolypolyvole.golemtargets.util.GolemContainer;
+import dev.rolypolyvole.golemtargets.util.GolemMenu;
 import dev.rolypolyvole.golemtargets.util.GolemTargetAccessor;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
@@ -14,7 +16,6 @@ import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.HopperMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -42,13 +43,13 @@ public abstract class GolemMixin extends AbstractGolem {
         UUID owner = ((GolemTargetAccessor) this).golemTargets$getOwnerUUID();
         if (owner != null && !player.getUUID().equals(owner)) return;
 
-        SimpleContainer container = ((GolemTargetAccessor) this).golemTargets$getContainer();
+        GolemContainer container = ((GolemTargetAccessor) this).golemTargets$getContainer();
         ItemStack stack = player.getItemInHand(hand);
 
         if (stack.isEmpty()) {
             if (!this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.openMenu(new SimpleMenuProvider(
-                        (syncId, inv, p) -> new HopperMenu(syncId, inv, container),
+                        (syncId, inv, p) -> new GolemMenu(syncId, inv, container),
                         Component.literal("Golem Targets")
                 ));
             }

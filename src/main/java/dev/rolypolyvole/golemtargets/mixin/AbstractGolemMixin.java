@@ -3,7 +3,6 @@ package dev.rolypolyvole.golemtargets.mixin;
 import dev.rolypolyvole.golemtargets.util.GolemContainer;
 import dev.rolypolyvole.golemtargets.util.GolemTargetAccessor;
 import dev.rolypolyvole.golemtargets.util.GolemTargetGoal;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
@@ -21,7 +20,7 @@ import java.util.UUID;
 public abstract class AbstractGolemMixin extends PathfinderMob implements GolemTargetAccessor {
 
     @Unique
-    private SimpleContainer golemTargets$container;
+    private GolemContainer golemTargets$container;
 
     @Unique
     private @Nullable UUID golemTargets$ownerUUID;
@@ -31,7 +30,7 @@ public abstract class AbstractGolemMixin extends PathfinderMob implements GolemT
     }
 
     @Override
-    public SimpleContainer golemTargets$getContainer() {
+    public GolemContainer golemTargets$getContainer() {
         return this.golemTargets$container;
     }
 
