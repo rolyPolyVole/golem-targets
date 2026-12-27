@@ -1,5 +1,6 @@
 package dev.rolypolyvole.golemtargets.util;
 
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -24,5 +25,9 @@ public class GolemContainer extends SimpleContainer {
     @Override
     public boolean canPlaceItem(int slot, @NonNull ItemStack stack) {
         return stack.is(Items.PAPER);
+    }
+
+    public void playSound(SoundEvent sound) {
+        golem.playSound(sound, 0.8F, 0.8F + golem.getRandom().nextFloat() * 0.4F);
     }
 }

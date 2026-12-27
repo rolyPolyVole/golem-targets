@@ -1,15 +1,23 @@
 package dev.rolypolyvole.golemtargets.util;
 
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.HopperMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
+
 public class GolemMenu extends HopperMenu {
+
+    private final GolemContainer container;
 
     public GolemMenu(int containerId, Inventory inventory, GolemContainer container) {
         super(containerId, inventory, container);
+        this.container = container;
     }
 
     @Override
@@ -22,5 +30,21 @@ public class GolemMenu extends HopperMenu {
                 return container.canPlaceItem(getContainerSlot(), stack);
             }
         });
+    }
+
+    @Override
+    public void clicked(int slotIndex, int button, @NonNull ContainerInput input, @NonNull Player player) {
+        List<ItemStack> before = container.getItems().stream().map(ItemStack::copy).toList();
+
+        super.clicked(slotIndex, button, input, player);
+
+        if (ItemStack.listMatches(before, container.getItems())) return;
+
+        boolean removed = countItems(container.getItems()) < countItems(before);
+        container.playSound(removed ? SoundEvents.BUNDLE_REMOVE_ONE : SoundEvents.BUNDLE_INSERT);
+    }
+
+    private static int countItems(List<ItemStack> stacks) {
+        return stacks.stream().mapToInt(ItemStack::getCount).sum();
     }
 }

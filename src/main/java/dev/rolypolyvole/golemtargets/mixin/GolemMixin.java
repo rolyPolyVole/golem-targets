@@ -7,6 +7,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
@@ -60,6 +61,8 @@ public abstract class GolemMixin extends AbstractGolem {
                 for (int i = 0; i < container.getContainerSize(); i++) {
                     if (container.getItem(i).isEmpty()) {
                         container.setItem(i, stack.split(1));
+                        container.playSound(SoundEvents.BUNDLE_INSERT);
+
                         break;
                     }
                 }
