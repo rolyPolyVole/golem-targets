@@ -30,6 +30,7 @@ public class GolemTargetGoal extends TargetGoal {
 
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
+
             if (!stack.isEmpty() && stack.is(Items.PAPER) && stack.has(DataComponents.CUSTOM_NAME)) {
                 targetNames.add(stack.get(DataComponents.CUSTOM_NAME).getString());
             }
@@ -43,8 +44,10 @@ public class GolemTargetGoal extends TargetGoal {
         for (Player player : golem.level().players()) {
             if (player.isSpectator() || player.isCreative()) continue;
             if (!targetNames.contains(player.getName().getString())) continue;
+
             double dist = player.distanceToSqr(golem);
             if (dist > rangeSquared()) continue;
+
             if (dist < closestDist) {
                 closestDist = dist;
                 closest = player;
@@ -52,6 +55,7 @@ public class GolemTargetGoal extends TargetGoal {
         }
 
         this.targetMob = closest;
+
         return this.targetMob != null;
     }
 
@@ -59,19 +63,21 @@ public class GolemTargetGoal extends TargetGoal {
     public boolean canContinueToUse() {
         if (this.targetMob == null || !this.targetMob.isAlive()) return false;
         if (this.targetMob instanceof Player player && (player.isSpectator() || player.isCreative())) return false;
-
         if (this.targetMob.distanceToSqr(golem) > rangeSquared()) return false;
 
         SimpleContainer container = ((GolemTargetAccessor) golem).golemTargets$getContainer();
         String targetName = this.targetMob.getName().getString();
+
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
+
             if (!stack.isEmpty() && stack.is(Items.PAPER) && stack.has(DataComponents.CUSTOM_NAME)) {
                 if (stack.get(DataComponents.CUSTOM_NAME).getString().equalsIgnoreCase(targetName)) {
                     return true;
                 }
             }
         }
+
         return false;
     }
 

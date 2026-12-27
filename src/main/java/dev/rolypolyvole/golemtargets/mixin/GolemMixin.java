@@ -83,8 +83,10 @@ public abstract class GolemMixin extends AbstractGolem {
 
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
+
             if (!stack.isEmpty()) {
                 ValueOutput child = list.addChild();
+
                 child.putByte("Slot", (byte) i);
                 child.store("Item", ItemStack.CODEC, stack);
             }
@@ -103,6 +105,7 @@ public abstract class GolemMixin extends AbstractGolem {
 
         for (ValueInput child : valueInput.childrenListOrEmpty("GolemTargets")) {
             int slot = child.getByteOr("Slot", (byte) 0) & 255;
+
             if (slot < container.getContainerSize()) {
                 child.read("Item", ItemStack.CODEC).ifPresent(stack ->
                         container.setItem(slot, stack)

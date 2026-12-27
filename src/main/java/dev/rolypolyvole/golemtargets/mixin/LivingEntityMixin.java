@@ -25,6 +25,7 @@ public abstract class LivingEntityMixin {
 
             for (int i = 0; i < container.getContainerSize(); i++) {
                 ItemStack stack = container.getItem(i);
+
                 if (!stack.isEmpty()) {
                     self.spawnAtLocation(serverLevel, stack);
                 }

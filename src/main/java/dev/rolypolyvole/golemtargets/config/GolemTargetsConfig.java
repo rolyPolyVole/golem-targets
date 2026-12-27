@@ -17,8 +17,13 @@ public class GolemTargetsConfig {
     public static double IRON_GOLEM_RANGE = 48.0;
     public static double SNOW_GOLEM_RANGE = 48.0;
 
-    public static double ironRangeSquared() { return IRON_GOLEM_RANGE * IRON_GOLEM_RANGE; }
-    public static double snowRangeSquared() { return SNOW_GOLEM_RANGE * SNOW_GOLEM_RANGE; }
+    public static double ironRangeSquared() {
+        return IRON_GOLEM_RANGE * IRON_GOLEM_RANGE;
+    }
+
+    public static double snowRangeSquared() {
+        return SNOW_GOLEM_RANGE * SNOW_GOLEM_RANGE;
+    }
 
     public static void load() {
         if (!Files.exists(CONFIG_PATH)) {
@@ -32,6 +37,7 @@ public class GolemTargetsConfig {
             props.load(input);
 
             String oldRange = props.getProperty("range", "48.0");
+
             IRON_GOLEM_RANGE = Double.parseDouble(props.getProperty("range_iron", oldRange));
             SNOW_GOLEM_RANGE = Double.parseDouble(props.getProperty("range_snow", oldRange));
 
@@ -43,6 +49,7 @@ public class GolemTargetsConfig {
 
     public static void save() {
         Properties props = new Properties();
+
         props.setProperty("range_iron", String.valueOf(IRON_GOLEM_RANGE));
         props.setProperty("range_snow", String.valueOf(SNOW_GOLEM_RANGE));
 
