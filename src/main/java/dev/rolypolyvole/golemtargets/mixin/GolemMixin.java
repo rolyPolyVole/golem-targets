@@ -46,6 +46,16 @@ public abstract class GolemMixin extends AbstractGolem {
         GolemContainer container = ((GolemTargetAccessor) this).golemTargets$getContainer();
         ItemStack stack = player.getItemInHand(hand);
 
+        boolean isNamedPaper = stack.is(Items.PAPER) && stack.has(DataComponents.CUSTOM_NAME);
+        if (!stack.isEmpty() && !isNamedPaper) return;
+
+        if (getTarget() == player) {
+            if (hand == InteractionHand.MAIN_HAND) container.playLockedSound();
+
+            info.setReturnValue(InteractionResult.FAIL);
+            return;
+        }
+
         if (stack.isEmpty()) {
             if (!this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.openMenu(new SimpleMenuProvider(
@@ -55,7 +65,7 @@ public abstract class GolemMixin extends AbstractGolem {
             }
 
             info.setReturnValue(InteractionResult.SUCCESS);
-        } else if (stack.is(Items.PAPER) && stack.has(DataComponents.CUSTOM_NAME)) {
+        } else {
             if (!this.level().isClientSide()) {
                 for (int i = 0; i < container.getContainerSize(); i++) {
                     if (container.getItem(i).isEmpty()) {

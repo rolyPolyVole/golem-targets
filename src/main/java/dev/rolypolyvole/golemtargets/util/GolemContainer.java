@@ -43,6 +43,10 @@ public class GolemContainer extends SimpleContainer {
         golem.playSound(sound, 0.8F, 0.8F + golem.getRandom().nextFloat() * 0.4F);
     }
 
+    public void playLockedSound() {
+        golem.playSound(SoundEvents.CHEST_LOCKED, 1.0F, 1.0F);
+    }
+
     private void playChestSound(SoundEvent sound) {
         golem.playSound(sound, 0.5F, 0.9F + golem.getRandom().nextFloat() * 0.1F);
     }
