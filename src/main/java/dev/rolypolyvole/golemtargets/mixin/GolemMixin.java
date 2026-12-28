@@ -40,16 +40,16 @@ public abstract class GolemMixin extends AbstractGolem {
     private void golemTargets$onInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> info) {
         if (!player.isShiftKeyDown()) return;
 
-        UUID owner = ((GolemTargetAccessor) this).golemTargets$getOwnerUUID();
-        if (owner != null && !player.getUUID().equals(owner)) return;
-
         GolemContainer container = ((GolemTargetAccessor) this).golemTargets$getContainer();
         ItemStack stack = player.getItemInHand(hand);
 
         boolean isNamedPaper = stack.is(Items.PAPER) && stack.has(DataComponents.CUSTOM_NAME);
         if (!stack.isEmpty() && !isNamedPaper) return;
 
-        if (getTarget() == player) {
+        UUID owner = ((GolemTargetAccessor) this).golemTargets$getOwnerUUID();
+        boolean isOwnedByOther = owner != null && !player.getUUID().equals(owner);
+
+        if (isOwnedByOther || getTarget() == player) {
             if (hand == InteractionHand.MAIN_HAND) container.playLockedSound();
 
             info.setReturnValue(InteractionResult.FAIL);
