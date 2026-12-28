@@ -30,6 +30,12 @@ loom {
             sourceSet("main")
         }
     }
+
+    runs {
+        named("client") {
+            programArgs(listOf("--username", "rolyPolyVole"))
+        }
+    }
 }
 
 repositories {
