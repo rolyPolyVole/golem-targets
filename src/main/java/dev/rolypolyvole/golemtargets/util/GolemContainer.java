@@ -1,5 +1,7 @@
 package dev.rolypolyvole.golemtargets.util;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.SimpleContainer;
@@ -37,6 +39,19 @@ public class GolemContainer extends SimpleContainer {
     @Override
     public void stopOpen(@NonNull ContainerUser user) {
         playChestSound(SoundEvents.COPPER_CHEST_CLOSE);
+    }
+
+    public boolean isTarget(Player player) {
+        String playerName = player.getName().getString();
+
+        for (ItemStack stack : getItems()) {
+            if (!stack.is(Items.PAPER)) continue;
+
+            Component name = stack.get(DataComponents.CUSTOM_NAME);
+            if (name != null && name.getString().equalsIgnoreCase(playerName)) return true;
+        }
+
+        return false;
     }
 
     public void playBundleSound(SoundEvent sound) {
