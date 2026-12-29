@@ -1,10 +1,13 @@
 package dev.rolypolyvole.golemtargets.util;
 
 import dev.rolypolyvole.golemtargets.config.GolemTargetsConfig;
+import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.entity.player.Player;
+
+import java.util.EnumSet;
 
 @SuppressWarnings("DataFlowIssue")
 public class GolemTargetGoal extends TargetGoal {
@@ -14,6 +17,7 @@ public class GolemTargetGoal extends TargetGoal {
     public GolemTargetGoal(AbstractGolem golem) {
         super(golem, false);
         this.golem = golem;
+        setFlags(EnumSet.of(Flag.TARGET));
     }
 
     @Override
@@ -64,6 +68,8 @@ public class GolemTargetGoal extends TargetGoal {
     public void stop() {
         this.targetMob = null;
         this.mob.setTarget(null);
+
+        if (golem instanceof NeutralMob neutralMob) neutralMob.stopBeingAngry();
     }
 
     private double rangeSquared() {
